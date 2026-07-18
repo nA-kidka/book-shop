@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Аренда книги{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-4">Аренда: {{ book.title }}</h2>
+        <div class="rental-card mb-4">
+            <p><strong>Автор:</strong> {{ book.author }}</p>
+            <p><strong>Категория:</strong> {{ book.category }}</p>
+            <p><strong>Год:</strong> {{ book.year }}</p>
+            <p><strong>Цена:</strong> {{ book.price }} ₽</p>
+            <p>{{ book.description }}</p>
+        </div>
+        <div class="rental-card">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Выберите срок аренды</label>
+                    <select name="rental_type" class="form-select" required>
+                        <option value="2weeks">2 недели — {{ book.price * 0.3 }} ₽</option>
+                        <option value="1month">1 месяц — {{ book.price * 0.5 }} ₽</option>
+                        <option value="3months">3 месяца — {{ book.price * 0.8 }} ₽</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">Подтвердить аренду</button>
+                <a href="{{ url_for('user_books') }}" class="btn btn-secondary">Отмена</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

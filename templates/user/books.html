@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Каталог книг{% endblock %}
+{% block content %}
+<h2 class="mb-4">Каталог книг</h2>
+
+<div class="rental-card mb-4">
+    <form class="row g-3" method="GET">
+        <div class="col-md-4">
+            <label class="form-label">Категория</label>
+            <select name="category" class="form-select">
+                <option value="">Все категории</option>
+                {% for cat in categories %}
+                    <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Автор</label>
+            <select name="author" class="form-select">
+                <option value="">Все авторы</option>
+                {% for auth in authors %}
+                    <option value="{{ auth }}" {% if request.args.get('author') == auth %}selected{% endif %}>{{ auth }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Год</label>
+            <select name="year" class="form-select">
+                <option value="">Все годы</option>
+                {% for y in years %}
+                    <option value="{{ y }}" {% if request.args.get('year') == y|string %}selected{% endif %}>{{ y }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Применить фильтры</button>
+            <a href="{{ url_for('user_books') }}" class="btn btn-secondary">Сбросить</a>
+        </div>
+    </form>
+</div>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 book-card">
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text">
+                    <strong>Автор:</strong> {{ book.author }}<br>
+                    <strong>Категория:</strong> {{ book.category }}<br>
+                    <strong>Год:</strong> {{ book.year }}<br>
+                    <strong>Цена:</strong> {{ book.price }} ₽
+                </p>
+                <p class="card-text"><small class="text-muted">{{ book.description[:100] }}{% if book.description|length > 100 %}...{% endif %}</small></p>
+                <span class="badge {% if book.is_available %}bg-success{% else %}bg-danger{% endif %}">
+                    {% if book.is_available %}Доступна{% else %}Арендована{% endif %}
+                </span>
+            </div>
+            <div class="card-footer">
+                {% if book.is_available %}
+                    <a href="{{ url_for('rent_book', book_id=book.id) }}" class="btn btn-primary btn-sm">Арендовать</a>
+                {% else %}
+                    <button class="btn btn-secondary btn-sm" disabled>Недоступна</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not books %}
+    <div class="alert alert-info">Книги по заданным фильтрам не найдены</div>
+{% endif %}
+{% endblock %}

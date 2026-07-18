@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Панель администратора{% endblock %}
+{% block content %}
+<h2 class="mb-4">Панель администратора</h2>
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <div class="card admin-stat-card text-white" style="background: linear-gradient(135deg, #4E342E, #8D6E63);">
+            <div class="card-body">
+                <h5 class="card-title" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">Всего книг</h5>
+                <p class="display-6">{{ total_books }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card admin-stat-card text-white" style="background: linear-gradient(135deg, #6B8E23, #82B035);">
+            <div class="card-body">
+                <h5 class="card-title" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">Пользователей</h5>
+                <p class="display-6">{{ total_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card admin-stat-card text-white" style="background: linear-gradient(135deg, #5578A8, #85A8D0);">
+            <div class="card-body">
+                <h5 class="card-title" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">Активные аренды</h5>
+                <p class="display-6">{{ active_rentals }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card admin-stat-card text-white" style="background: linear-gradient(135deg, #D4A747, #E0C060);">
+            <div class="card-body">
+                <h5 class="card-title" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">Просроченные</h5>
+                <p class="display-6">{{ expired_rentals }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mt-3">
+    <a href="{{ url_for('admin_books') }}" class="btn btn-primary me-2">Управление книгами</a>
+    <a href="{{ url_for('admin_rentals') }}" class="btn btn-info">Управление арендами</a>
+</div>
+{% endblock %}

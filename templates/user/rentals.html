@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Мои аренды{% endblock %}
+{% block content %}
+<h2 class="mb-4">Мои аренды</h2>
+
+{% if rentals %}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Книга</th>
+                <th>Автор</th>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Срок</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rental in rentals %}
+            <tr>
+                <td>{{ rental.book.title }}</td>
+                <td>{{ rental.book.author }}</td>
+                <td>{{ rental.start_date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ rental.end_date.strftime('%d.%m.%Y') }}</td>
+                <td>
+                    {% if rental.rental_type == '2weeks' %}2 недели
+                    {% elif rental.rental_type == '1month' %}1 месяц
+                    {% elif rental.rental_type == '3months' %}3 месяца
+                    {% endif %}
+                </td>
+                <td>
+                    {% if rental.status == 'active' %}
+                        <span class="badge bg-success">Активна</span>
+                    {% elif rental.status == 'expired' %}
+                        <span class="badge bg-warning">Просрочена</span>
+                    {% elif rental.status == 'returned' %}
+                        <span class="badge bg-secondary">Возвращена</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <div class="alert alert-info">У вас нет арендованных книг</div>
+    <a href="{{ url_for('user_books') }}" class="btn btn-primary">Перейти в каталог</a>
+{% endif %}
+{% endblock %}
